@@ -8,4 +8,10 @@
     <string name="btn_install_happ">Установить Happ</string>
     <string name="happ_play_store">https://play.google.com/store/apps/details?id=com.happproxy</string>
     <string name="offline_message">Нет подключения к интернету</string>
+    <string name="drawer_title">Проекты</string>
+    <string name="drawer_subtitle">Свайпните от левого края</string>
+    <string name="drawer_recent">Недавние</string>
+    <string name="drawer_empty">Пока нет проектов.\nОткройте агента — он появится здесь.</string>
+    <string name="btn_new_project">Новый проект</string>
+    <string name="project_untitled">Без названия</string>
 </resources>

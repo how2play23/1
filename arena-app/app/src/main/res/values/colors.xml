@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="arena_bg">#0B0B0F</color>
+    <color name="arena_surface">#14141A</color>
+    <color name="arena_surface_elevated">#1C1C24</color>
+    <color name="arena_primary">#7C5CFC</color>
+    <color name="arena_primary_variant">#5B3FD4</color>
+    <color name="arena_accent">#00D4AA</color>
+    <color name="arena_text_primary">#F5F5F7</color>
+    <color name="arena_text_secondary">#9898A6</color>
+    <color name="arena_error">#FF6B6B</color>
+    <color name="arena_happ_btn">#2D6CDF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="progress_track">#2A2A35</color>
+</resources>

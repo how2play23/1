@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arena AI</string>
+    <string name="arena_url">https://arena.ai/</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_battle">Битвы</string>
+    <string name="tab_leaderboard">Рейтинг</string>
+    <string name="action_refresh">Обновить</string>
+    <string name="action_share">Поделиться</string>
+    <string name="loading">Загрузка Arena AI…</string>
+    <string name="error_title">Не удалось загрузить страницу</string>
+    <string name="error_message">Проверьте подключение к интернету. Если сайт недоступен в вашем регионе, откройте Happ и подключите VPN.</string>
+    <string name="btn_retry">Попробовать снова</string>
+    <string name="btn_open_happ">Открыть Happ</string>
+    <string name="btn_install_happ">Установить Happ</string>
+    <string name="happ_package">com.happproxy</string>
+    <string name="happ_play_store">https://play.google.com/store/apps/details?id=com.happproxy</string>
+    <string name="offline_message">Нет подключения к интернету</string>
+    <string name="share_text">Arena AI — сравнение и ранжирование AI моделей: https://arena.ai/</string>
+</resources>

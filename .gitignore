@@ -2,6 +2,9 @@
 .gradle/
 build/
 
+# Local Android SDK
+android-sdk/
+
 # Local configuration file (sdk path, etc)
 local.properties
 

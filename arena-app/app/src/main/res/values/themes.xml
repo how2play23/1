@@ -11,12 +11,6 @@
         <item name="android:windowBackground">@color/arena_bg</item>
     </style>
 
-    <style name="Theme.ArenaAI.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/arena_bg</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
-        <item name="postSplashScreenTheme">@style/Theme.ArenaAI</item>
-    </style>
-
     <style name="ArenaButton.Primary" parent="Widget.Material3.Button">
         <item name="android:textColor">@color/white</item>
         <item name="backgroundTint">@color/arena_primary</item>

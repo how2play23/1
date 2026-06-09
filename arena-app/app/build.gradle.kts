@@ -11,8 +11,8 @@ android {
         applicationId = "com.arena.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0-test"
+        versionCode = 2
+        versionName = "1.1.0-test"
     }
 
     buildTypes {
@@ -44,6 +44,4 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
-    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
-    implementation("androidx.core:core-splashscreen:1.0.1")
 }

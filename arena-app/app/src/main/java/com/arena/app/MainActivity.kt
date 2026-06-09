@@ -18,27 +18,22 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-import com.google.android.material.button.MaterialButton
+import androidx.core.view.WindowCompat
 import com.arena.app.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private var currentUrl: String = ""
     private var pageLoadFailed = false
 
     companion object {
         private const val HAPP_PACKAGE = "com.happproxy"
         private const val URL_HOME = "https://arena.ai/"
-        private const val URL_BATTLE = "https://arena.ai/?mode=battle"
-        private const val URL_LEADERBOARD = "https://arena.ai/leaderboard"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -49,20 +44,11 @@ class MainActivity : AppCompatActivity() {
         if (!isNetworkAvailable()) {
             showError(getString(R.string.offline_message))
         } else {
-            loadUrl(URL_HOME)
+            binding.webView.loadUrl(URL_HOME)
         }
     }
 
     private fun setupWebView() {
-        binding.swipeRefresh.setColorSchemeColors(
-            ContextCompat.getColor(this, R.color.arena_primary),
-            ContextCompat.getColor(this, R.color.arena_accent)
-        )
-        binding.swipeRefresh.setProgressBackgroundColorSchemeColor(
-            ContextCompat.getColor(this, R.color.arena_surface)
-        )
-        binding.swipeRefresh.setOnRefreshListener { reloadCurrentPage() }
-
         binding.webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -82,28 +68,15 @@ class MainActivity : AppCompatActivity() {
             ContextCompat.getColor(this, R.color.arena_bg)
         )
 
-        binding.webView.webChromeClient = object : WebChromeClient() {
-            override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                binding.progressBar.progress = newProgress
-                binding.progressBar.visibility =
-                    if (newProgress in 1..99) View.VISIBLE else View.GONE
-            }
-
-            override fun onReceivedTitle(view: WebView?, title: String?) {
-                // Keep native app title — don't show browser page titles
-            }
-        }
+        binding.webView.webChromeClient = WebChromeClient()
 
         binding.webView.webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 pageLoadFailed = false
-                binding.loadingOverlay.visibility = View.VISIBLE
                 binding.errorOverlay.visibility = View.GONE
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
-                binding.swipeRefresh.isRefreshing = false
-                binding.loadingOverlay.visibility = View.GONE
                 if (!pageLoadFailed) {
                     binding.errorOverlay.visibility = View.GONE
                 }
@@ -140,21 +113,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupActions() {
-        binding.btnRefresh.setOnClickListener { reloadCurrentPage() }
-        binding.btnShare.setOnClickListener { shareArena() }
         binding.btnRetry.setOnClickListener {
             if (!isNetworkAvailable()) {
                 Toast.makeText(this, getString(R.string.offline_message), Toast.LENGTH_SHORT).show()
             }
-            reloadCurrentPage()
+            pageLoadFailed = false
+            binding.errorOverlay.visibility = View.GONE
+            binding.webView.reload()
         }
         binding.btnOpenHapp.setOnClickListener { openHappApp() }
-
-        binding.tabHome.setOnClickListener { navigateTab(URL_HOME, binding.tabHome) }
-        binding.tabBattle.setOnClickListener { navigateTab(URL_BATTLE, binding.tabBattle) }
-        binding.tabLeaderboard.setOnClickListener {
-            navigateTab(URL_LEADERBOARD, binding.tabLeaderboard)
-        }
     }
 
     private fun setupBackNavigation() {
@@ -170,44 +137,7 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    private fun navigateTab(url: String, selectedTab: MaterialButton) {
-        selectTab(selectedTab)
-        loadUrl(url)
-    }
-
-    private fun selectTab(selectedTab: MaterialButton) {
-        val tabs = listOf(binding.tabHome, binding.tabBattle, binding.tabLeaderboard)
-        val primary = ContextCompat.getColor(this, R.color.arena_primary)
-        val secondary = ContextCompat.getColor(this, R.color.arena_text_secondary)
-
-        tabs.forEach { tab ->
-            val isSelected = tab == selectedTab
-            tab.setTextColor(if (isSelected) primary else secondary)
-            tab.iconTint = ContextCompat.getColorStateList(
-                this,
-                if (isSelected) R.color.arena_primary else R.color.arena_text_secondary
-            )
-        }
-    }
-
-    private fun loadUrl(url: String) {
-        currentUrl = url
-        pageLoadFailed = false
-        binding.errorOverlay.visibility = View.GONE
-        binding.webView.loadUrl(url)
-    }
-
-    private fun reloadCurrentPage() {
-        if (currentUrl.isEmpty()) {
-            loadUrl(URL_HOME)
-        } else {
-            binding.webView.reload()
-        }
-    }
-
     private fun showError(message: String? = null) {
-        binding.loadingOverlay.visibility = View.GONE
-        binding.swipeRefresh.isRefreshing = false
         binding.errorOverlay.visibility = View.VISIBLE
         binding.errorMessage.text = message ?: getString(R.string.error_message)
         updateHappButton()
@@ -234,14 +164,6 @@ class MainActivity : AppCompatActivity() {
             )
             startActivity(storeIntent)
         }
-    }
-
-    private fun shareArena() {
-        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, getString(R.string.share_text))
-        }
-        startActivity(Intent.createChooser(shareIntent, getString(R.string.action_share)))
     }
 
     private fun isAppInstalled(packageName: String): Boolean {
